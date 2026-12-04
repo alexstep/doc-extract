@@ -61,10 +61,16 @@ ensure_node() {
 }
 
 ensure_bun() {
-  if [[ ! -x "${HOME}/.bun/bin/bun" ]]; then
-    curl -fsSL https://bun.sh/install | bash
+  local want="1.4.5"
+  local bun_bin="${HOME}/.bun/bin/bun"
+  local have=""
+  if [[ -x "$bun_bin" ]]; then
+    have="$("$bun_bin" --version 2>/dev/null || true)"
   fi
-  sudo ln -sf "${HOME}/.bun/bin/bun" /usr/local/bin/bun
+  if [[ "$have" != "$want" ]]; then
+    curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.5"
+  fi
+  sudo ln -sf "$bun_bin" /usr/local/bin/bun
 }
 
 ensure_rust
